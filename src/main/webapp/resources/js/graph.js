@@ -11,6 +11,10 @@ function handleGraphClick(event) {
         return;
     }
 
+
+    const xCalc = ((xPix - 200) / 50).toFixed(2);
+    const yCalc = ((200 - yPix) / 50).toFixed(2);
+
     console.log("Клик в пикселях:", xPix, yPix);
     console.log("Отправка на сервер:", xCalc, yCalc);
 
