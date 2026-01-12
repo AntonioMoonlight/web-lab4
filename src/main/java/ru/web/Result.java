@@ -16,8 +16,6 @@ public class Result implements Serializable {
     private Double y;
     private Double r;
     private Boolean hit;
-
-    @Column(name = "query_time")
     private String queryTime;
 
     public Result() {}

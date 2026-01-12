@@ -2,6 +2,7 @@ package ru.web;
 
 import jakarta.annotation.Resource;
 import jakarta.faces.bean.SessionScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.UserTransaction;
@@ -11,6 +12,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class AreaCheckBean implements Serializable {
 
@@ -65,6 +67,19 @@ public class AreaCheckBean implements Serializable {
 
     public String getCurrentTime() {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss"));
+    }
+
+    public void checkGraph() {
+        Map<String, String> params = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap();
+        try {
+            String xStr = params.get("xMath");
+            String yStr = params.get("yMath");
+            if (xStr != null && yStr != null) {
+                this.x = Double.parseDouble(xStr);
+                this.y = Double.parseDouble(yStr);
+                checkPoint();
+            }
+        } catch (Exception e) { e.printStackTrace(); }
     }
 
     public Double getX() { return x; }
