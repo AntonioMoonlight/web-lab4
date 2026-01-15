@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
       xmlns:f="http://xmlns.jcp.org/jsf/core"
-      xmlns:p="http://primefaces.org/ui">
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
 
 <h:head>
     <title>Параметры проверки</title>
@@ -58,7 +60,7 @@
                             </ui:repeat>
                         </g>
 
-                        <g class="grid-text" font-size="14" fill="#666">
+                        <g class="grid-text">
                             <text x="#{graph_width - 15}" y="#{cy - 10}">X</text>
                             <text x="#{cx + 10}" y="20">Y</text>
                             <ui:repeat value="#{[-3, -2, -1, 1, 2, 3]}" var="i">
@@ -81,16 +83,13 @@
                     <div class="field-group">
                         <div class="x-links-group">
                             <ui:repeat value="#{[-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5]}" var="val">
-                                <p:commandLink value="#{val}"
-                                               action="#{areaCheckBean.setX(val)}"
-                                               update=":mainForm:selectedX :mainForm:xMessage :mainForm:xHidden"
-                                               process="@this"
-                                               class="x-link" />
+                                <h:commandLink value="#{val}" action="#{areaCheckBean.setX(val)}" styleClass="x-link">
+                                    <f:ajax execute="@this" render=":mainForm:selectedX :mainForm:xMessage :mainForm:xHidden" />
+                                </h:commandLink>
                             </ui:repeat>
                         </div>
-
-                        <h:inputHidden id="xHidden" value="#{areaCheckBean.x}" required="true" requiredMessage="Выберите значение Х." />
-                        <p:message for="xHidden" id="xMessage" display="text" />
+                        <h:inputHidden id="xHidden" value="#{areaCheckBean.x}" required="true" requiredMessage="Выберите значение Х."/>
+                        <h:message for="xHidden" id="xMessage" styleClass="ui-message-error" />
                     </div>
                 </div>
 
@@ -103,30 +102,30 @@
                     <h:outputLabel for="yField" value="Y: " class="input-label"/>
                     <div class="field-container">
                        <div class="field-group">
-                           <p:inputText id="yField"
-                                        placeholder="[-3...3]"
+                           <h:inputText id="yField"
                                         value="#{areaCheckBean.y}"
+                                        pt:placeholder="[-3...3]"
                                         validatorMessage="Введите значение в указанном диапазоне."
-                                        required="true"
-                                        requiredMessage="Выберите значение Y."
-                                        style="width: 80px; text-align: center;">
+                                        styleClass="y-input">
                                <f:validateDoubleRange minimum="-3" maximum="3"/>
-                           </p:inputText>
+                               <f:validateRequired />
+                           </h:inputText>
                        </div>
-                        <p:message for="yField" id="yMessage"  display="text"/>
+                        <h:message for="yField" id="yMessage" styleClass="ui-message-error" />
                        </div>
                 </div>
 
                 <div class="input-row">
                     <span class="input-label">R:</span>
-                    <p:selectOneRadio id="rField" value="#{areaCheckBean.r}">
+                    <h:selectOneRadio id="rField" value="#{areaCheckBean.r}">
                         <f:selectItem itemLabel="1" itemValue="1.0" />
                         <f:selectItem itemLabel="1.5" itemValue="1.5" />
                         <f:selectItem itemLabel="2" itemValue="2.0" />
                         <f:selectItem itemLabel="2.5" itemValue="2.5" />
                         <f:selectItem itemLabel="3" itemValue="3.0" />
-                        <p:ajax process="@this yField" update="graphWrapper yField" />
-                    </p:selectOneRadio>
+
+                        <f:ajax execute="@this" render="graphWrapper" />
+                    </h:selectOneRadio>
                 </div>
 
                 <div class="button-group">

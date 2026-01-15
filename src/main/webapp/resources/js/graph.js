@@ -20,10 +20,7 @@ function handleGraphClick(event) {
     const xCalc = ((xPix - cx) / scale).toFixed(2);
     const yCalc = ((cy - yPix) / scale).toFixed(2);
 
-    console.log("Клик в пикселях:", xPix, yPix);
-    console.log("Отправка на сервер:", xCalc, yCalc);
-
-    window.sendGraphClick([
+    sendGraphClick([
             {name: 'xMath', value: xCalc},
             {name: 'yMath', value: yCalc}
         ]);

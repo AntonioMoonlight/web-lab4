@@ -37,7 +37,7 @@ public class AreaCheckBean implements Serializable {
             result.setY(y);
             result.setR(r);
             result.setHit(areaCheck(x, y, r));
-            result.setQueryTime(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")));
+            result.setQueryTime(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss " + " dd.MM")));
 
             em.persist(result);
             utx.commit();
