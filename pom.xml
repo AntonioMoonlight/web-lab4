@@ -34,6 +34,18 @@
           <version>6.1.7.Final</version>
           <scope>provided</scope>
       </dependency>
+
+      <dependency>
+          <groupId>org.hibernate.orm</groupId>
+          <artifactId>hibernate-community-dialects</artifactId>
+          <version>6.1.7.Final</version>
+      </dependency>
+
+      <dependency>
+          <groupId>org.apache.derby</groupId>
+          <artifactId>derby</artifactId>
+          <version>10.17.1.0</version>
+      </dependency>
   </dependencies>
   <build>
     <finalName>itmo-web3</finalName>

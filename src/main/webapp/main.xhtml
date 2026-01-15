@@ -18,47 +18,58 @@
                          action="#{areaCheckBean.checkGraph()}"
                          process="@this"
                          update="resultsTable graphWrapper selectedX"
-                         ignoreValidation="true" />
+                         validateClient="true"/>
+
+        <ui:param name="graph_width" value="400"></ui:param>
+        <ui:param name="graph_height" value="400"></ui:param>
+        <ui:param name="cx" value="#{graph_width / 2}"></ui:param>
+        <ui:param name="cy" value="#{graph_height / 2}"></ui:param>
+        <ui:param name="scale" value="50"></ui:param>
+        <ui:param name="radius" value="#{areaCheckBean.r}"></ui:param>
 
         <div class="container">
             <div class="card">
                 <h:panelGroup id="graphWrapper" layout="block">
-                    <svg id="graphSvg" width="400" height="400" xmlns="http://www.w3.org/2000/svg"
+                    <svg id="graphSvg" width="#{graph_width}" height="#{graph_height}" xmlns="http://www.w3.org/2000/svg"
                          onclick="handleGraphClick(event)" class="graph-svg">
 
-                        <rect x="#{200 - areaCheckBean.r * 50}" y="#{200 - areaCheckBean.r * 50}"
-                              width="#{areaCheckBean.r * 50}" height="#{areaCheckBean.r * 50}" class="area" />
+                        <rect x="#{cx - radius * scale}"
+                              y="#{cy - radius * scale}"
+                              width="#{radius * scale}"
+                              height="#{radius * scale}" class="area" />
 
-                        <path d="
-                        M 200 200
-                        L #{200 + areaCheckBean.r/2 * 50} 200
-                         A #{areaCheckBean.r/2 * 50} #{areaCheckBean.r/2 * 50} 0 0 0 200 #{200 - areaCheckBean.r/2 * 50}
+                        <path d="M #{cx} #{cy}
+                         L #{cx + radius/2 * scale} #{cy}
+                         A #{radius/2 * scale} #{radius/2 * scale} 0 0 0 #{cx} #{cy - radius/2 * scale}
                          Z" class="area" />
 
-                        <polygon points="200,200 #{200 - areaCheckBean.r/2 * 50},200 200,#{200 + areaCheckBean.r/2 * 50}"
-                                 class="area" />
+                        <polygon points="
+                        #{cx}, #{cy}
+                        #{cx - radius/2 * scale},#{cy}
+                        #{cx},#{cy + radius/2 * scale}" class="area" />
 
-                        <line x1="0" y1="200" x2="400" y2="200" class="axis" />
-                        <line x1="200" y1="0" x2="200" y2="400" class="axis" />
+                        <line x1="0" y1="#{cy}" x2="#{graph_width}" y2="#{cy}" class="axis" />
+                        <line x1="#{cx}" y1="0" x2="#{cx}" y2="#{graph_height}" class="axis" />
 
                         <g class="grid-line">
-                            <ui:repeat value="#{[50, 100, 150, 250, 300, 350]}" var="p">
-                                <line x1="#{p}" y1="195" x2="#{p}" y2="205" stroke="#333" />
-                                <line x1="195" y1="#{p}" x2="205" y2="#{p}" stroke="#333" />
+                            <ui:repeat value="#{[-3, -2, -1, 1, 2, 3]}" var="p">
+                                <line x1="#{cx + p * scale}" y1="#{cy - 5}" x2="#{cx + p * scale}" y2="#{cy + 5}" stroke="#333" />
+                                <line x1="#{cx - 5}" y1="#{cy - p * scale}" x2="#{cx + 5}" y2="#{cy - p * scale}" stroke="#333" />
                             </ui:repeat>
                         </g>
 
-                        <g class="grid-text">
-                            <text x="385" y="190">X</text> <text x="210" y="20">Y</text>
-                            <text x="245" y="220">1</text> <text x="295" y="220">2</text> <text x="345" y="220">3</text>
-                            <text x="145" y="220">-1</text> <text x="95" y="220">-2</text> <text x="45" y="220">-3</text>
-                            <text x="215" y="155">1</text> <text x="215" y="105">2</text> <text x="215" y="55">3</text>
-                            <text x="215" y="255">-1</text> <text x="215" y="305">-2</text> <text x="215" y="355">-3</text>
+                        <g class="grid-text" font-size="14" fill="#666">
+                            <text x="#{graph_width - 15}" y="#{cy - 10}">X</text>
+                            <text x="#{cx + 10}" y="20">Y</text>
+                            <ui:repeat value="#{[-3, -2, -1, 1, 2, 3]}" var="i">
+                                <text x="#{cx + i * scale - 5}" y="#{cy + 20}">#{i}</text>
+                                <text x="#{cx + 15}" y="#{cy - i * scale + 5}">#{i}</text>
+                            </ui:repeat>
                         </g>
 
                         <g id="points">
                             <ui:repeat value="#{areaCheckBean.getResults()}" var="res">
-                                <circle cx="#{200 + res.x * 50}" cy="#{200 - res.y * 50}" r="5"
+                                <circle cx="#{cx + res.x * scale}" cy="#{cy - res.y * scale}" r="5"
                                         fill="#{res.hit ? '#27ae60' : '#e74c3c'}" class="point" />
                             </ui:repeat>
                         </g>
@@ -67,24 +78,43 @@
 
                 <div class="input-row">
                     <span class="input-label">X:</span>
-                    <ui:repeat value="#{[-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5]}" var="val">
-                        <p:commandLink value="#{val}" action="#{areaCheckBean.setX(val)}"
-                                       update=":mainForm:selectedX" class="x-link" />
-                    </ui:repeat>
+                    <div class="field-group">
+                        <div class="x-links-group">
+                            <ui:repeat value="#{[-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5]}" var="val">
+                                <p:commandLink value="#{val}"
+                                               action="#{areaCheckBean.setX(val)}"
+                                               update=":mainForm:selectedX :mainForm:xMessage :mainForm:xHidden"
+                                               process="@this"
+                                               class="x-link" />
+                            </ui:repeat>
+                        </div>
+
+                        <h:inputHidden id="xHidden" value="#{areaCheckBean.x}" required="true" requiredMessage="Выберите значение Х." />
+                        <p:message for="xHidden" id="xMessage" display="text" />
+                    </div>
                 </div>
 
                 <h:panelGroup id="selectedX" layout="block" class="selected-info">
                     Выбрано X: <b>#{areaCheckBean.x}</b>
                 </h:panelGroup>
 
+
                 <div class="input-row">
                     <h:outputLabel for="yField" value="Y: " class="input-label"/>
-                    <p:inputText id="yField"
-                                 placeholder="(-3...3)"
-                                 value="#{areaCheckBean.y}"
-                                 style="width: 80px; text-align: center;">
-                        <f:validateDoubleRange minimum="-3" maximum="3"/>
-                    </p:inputText>
+                    <div class="field-container">
+                       <div class="field-group">
+                           <p:inputText id="yField"
+                                        placeholder="[-3...3]"
+                                        value="#{areaCheckBean.y}"
+                                        validatorMessage="Введите значение в указанном диапазоне."
+                                        required="true"
+                                        requiredMessage="Выберите значение Y."
+                                        style="width: 80px; text-align: center;">
+                               <f:validateDoubleRange minimum="-3" maximum="3"/>
+                           </p:inputText>
+                       </div>
+                        <p:message for="yField" id="yMessage"  display="text"/>
+                       </div>
                 </div>
 
                 <div class="input-row">
@@ -100,8 +130,10 @@
                 </div>
 
                 <div class="button-group">
-                    <p:commandButton value="Проверить" action="#{areaCheckBean.checkPoint()}"
-                                     update="resultsTable graphWrapper" styleClass="ui-button-success" />
+                    <p:commandButton value="Проверить"
+                                     action="#{areaCheckBean.checkPoint()}"
+                                     update="resultsTable graphWrapper yMessage xMessage selectedX"
+                                     styleClass="ui-button-success" />
                     <p:linkButton outcome="goToIndex" value="Назад" styleClass="ui-button-secondary ui-button-outlined"/>
                 </div>
 
