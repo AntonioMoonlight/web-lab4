@@ -4,6 +4,16 @@ body {
     font-family: 'Segoe UI', Roboto, sans-serif;
 }
 
+.header {
+    width: 100%;
+    padding: 15px 0;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    position: absolute;
+    top: 0;
+}
+
 .container {
     display: flex;
     flex-direction: column;

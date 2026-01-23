@@ -19,8 +19,7 @@
         <p:remoteCommand name="sendGraphClick"
                          action="#{areaCheckBean.checkGraph()}"
                          process="@this"
-                         update="resultsTable graphWrapper selectedX"
-                         validateClient="true"/>
+                         update="resultsTable graphWrapper selectedX"/>
 
         <ui:param name="graph_width" value="400"></ui:param>
         <ui:param name="graph_height" value="400"></ui:param>
@@ -106,7 +105,9 @@
                                         value="#{areaCheckBean.y}"
                                         pt:placeholder="[-3...3]"
                                         validatorMessage="Введите значение в указанном диапазоне."
+                                        converterMessage="Введите число в указанном диапазоне."
                                         styleClass="y-input">
+                               <f:convertNumber locale="en_US"/>
                                <f:validateDoubleRange minimum="-3" maximum="3"/>
                                <f:validateRequired />
                            </h:inputText>
@@ -137,10 +138,10 @@
                 </div>
 
                 <p:dataTable id="resultsTable" value="#{areaCheckBean.getResults()}" var="res"
-                             class="results-table" emptyMessage="История пуста">
-                    <p:column headerText="X">#{res.x}</p:column>
-                    <p:column headerText="Y">#{res.y}</p:column>
-                    <p:column headerText="R">#{res.r}</p:column>
+                              class="results-table" emptyMessage="История пуста">
+                    <p:column headerText="X" styleClass="center">#{res.x}</p:column>
+                    <p:column headerText="Y" styleClass="center">#{res.y}</p:column>
+                    <p:column headerText="R" styleClass="center">#{res.r}</p:column>
                     <p:column headerText="Попадание">
                         <span style="color: #{res.hit ? '#27ae60' : '#e74c3c'}; font-weight: bold;">
                             #{res.hit ? 'Да' : 'Нет'}
