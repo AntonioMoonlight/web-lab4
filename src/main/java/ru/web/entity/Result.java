@@ -1,4 +1,4 @@
-package ru.web;
+package ru.web.entity;
 
 import jakarta.persistence.*;
 
@@ -19,6 +19,14 @@ public class Result implements Serializable {
     private String queryTime;
 
     public Result() {}
+
+    public Result(Double x, Double y, Double r, Boolean hit, String queryTime) {
+        this.x = x;
+        this.y = y;
+        this.r = r;
+        this.hit = hit;
+        this.queryTime = queryTime;
+    }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приложение | Лабораторная 4</title>
+    <link rel="stylesheet" href="resources/css/style.css">
+    <script src="resources/js/app.js"></script>
+</head>
+<body id="mainBody" class="hidden">
+<div class="top-bar">
+    <span id="userInfo">Загрузка...</span>
+    <button class="btn-logout" id="logoutBtn">Выход</button>
+</div>
+
+<main class="content-wrapper">
+    <div id="app-content">
+        <h1>Основной интерфейс</h1>
+        <div id="pointForm">
+            <form>
+                <label>X: <input type="number" id="x" step="0.1" required></label>
+                <label>Y: <input type="number" id="y" step="0.1" required></label>
+                <label>R: <input type="number" id="r" step="0.1" required></label>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+        <table id="resultsTable">
+            <thead>
+            <tr>
+                <th>X</th>
+                <th>Y</th>
+                <th>R</th>
+                <th>Результат</th>
+                <th>Время</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

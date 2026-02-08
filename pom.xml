@@ -16,19 +16,6 @@
       </dependency>
 
       <dependency>
-          <groupId>jakarta.faces</groupId>
-          <artifactId>jakarta.faces-api</artifactId>
-          <version>4.1.0</version>
-      </dependency>
-
-      <dependency>
-          <groupId>org.primefaces</groupId>
-          <artifactId>primefaces</artifactId>
-          <version>14.0.5</version>
-          <classifier>jakarta</classifier>
-      </dependency>
-
-      <dependency>
           <groupId>org.hibernate.orm</groupId>
           <artifactId>hibernate-core</artifactId>
           <version>6.1.7.Final</version>
@@ -48,7 +35,7 @@
       </dependency>
   </dependencies>
   <build>
-    <finalName>itmo-web3</finalName>
+    <finalName>itmo-web4</finalName>
       <plugins>
           <plugin>
               <groupId>org.apache.maven.plugins</groupId>
