@@ -18,6 +18,10 @@ public class Result implements Serializable {
     private Boolean hit;
     private String queryTime;
 
+    @ManyToOne
+    @JoinColumn(name = "owner_id", nullable = false)
+    private User owner;
+
     public Result() {}
 
     public Result(Double x, Double y, Double r, Boolean hit, String queryTime) {
@@ -40,4 +44,12 @@ public class Result implements Serializable {
     public void setHit(Boolean hit) { this.hit = hit; }
     public String getQueryTime() { return queryTime; }
     public void setQueryTime(String queryTime) { this.queryTime = queryTime; }
+
+    public User getOwner() {
+        return owner;
+    }
+
+    public void setOwner(User owner) {
+        this.owner = owner;
+    }
 }

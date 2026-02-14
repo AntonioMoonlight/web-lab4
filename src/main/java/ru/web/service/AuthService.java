@@ -30,10 +30,9 @@ public class AuthService {
     public boolean login(String username, String passwordInput) {
 
         User user = findUser(username);
-
         if (user == null) { return false; }
-
         String hashedInput = hashPassword(passwordInput, username.toLowerCase());
+
         return hashedInput.equals(user.getPasswordHash());
     }
 

@@ -10,7 +10,9 @@ public class User {
     @GeneratedValue
     long id;
 
+    @Column(unique = true, nullable = false)
     private String username;
+
     private String passwordHash;
 
     public User() {}
