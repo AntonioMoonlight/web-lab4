@@ -122,14 +122,14 @@ button {
     left: 4px;
 }
 
-.login-error-msg, .textField-error-msg {
+.login-error-msg, .input-error-msg {
     color: red;
     font-size: 16pt;
     font-weight: normal;
     margin-top: 1rem;
 }
 
-.textField-error-msg {
+.input-error-msg {
     font-size: large;
     margin: 1rem;
 }
@@ -179,10 +179,6 @@ button {
         font-weight: normal;
 }
 
-.text-field label {
-    font-weight: normal;
-
-}
 
 /* TABLE */
 .table-container {
@@ -197,10 +193,9 @@ button {
 
 table {
     width: 100%;
-    border-collapse: collapse; /* Essential for grid look */
+    border-collapse: collapse;
 }
 
-/* Grid lines for the table */
 th, td {
     border: 1px solid var(--primary);
     padding: 12px;
@@ -216,37 +211,56 @@ thead th {
 }
 
 tbody tr:nth-child(even) {
-    background-color: #f2f2f2; /* Simple grey striping */
+    background-color: #f2f2f2;
 }
 
 tbody tr:hover {
-    background-color: var(--highlight); /* Highlight row on hover */
-    transition: none; /* Instant change, no fade */
+    background-color: var(--highlight);
 }
 
-/* Result Badges - Simple text stamps */
 .hit-yes, .hit-no {
     padding: 2px 8px;
     border: 1px solid var(--primary);
     font-weight: bold;
     text-transform: uppercase;
-    font-size: 0.75rem;
+    font-size: 1rem;
 }
 
 .hit-yes {
-    background: #4caf50; /* Retro Green */
-    color: white;
+    /*background: #4caf50;*/
+    color: #4caf50;
 }
 
 .hit-no {
-    background: #f44336; /* Retro Red */
-    color: white;
+    /*background: #f44336;*/
+    color: #f44336;
 }
 
-/* Layout spacing adjustment */
 .main-page-container label {
     margin-bottom: 15px;
-    font-weight: bold;
+    font-weight: normal;
     text-transform: uppercase;
     font-size: 0.9rem;
+}
+
+.point-form {
+    margin-top: 10px
+}
+
+.canvas-form-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.canvas-container {
+    text-align: center;
+    margin: 20px;
+}
+
+canvas {
+    cursor: crosshair;
+    background: white;
+    border: 2px solid black;
+    box-shadow: 8px 8px 0px var(--shadow);
 }

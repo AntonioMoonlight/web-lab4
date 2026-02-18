@@ -27,7 +27,7 @@ export default function({label, lowerBound, upperBound, value, changeState}) {
                 {label}
                 <input type={"text"} onChange={handleChange} placeholder={`число от ${lowerBound} до ${upperBound}`}/>
             </label>
-            <div className="textField-error-msg">{errorMsg}</div>
+            <div className="input-error-msg">{errorMsg}</div>
         </div>
     )
 }

@@ -1,8 +1,7 @@
-import {setLogin, setLogout} from "../store/authSlice";
-import {addResult, clearResults, setR, setResults, setX, setY} from "../store/pointsSlice";
+import {setLogout} from "../store/authSlice";
+import {addResult, setR, setResults, setX, setY} from "../store/pointsSlice";
 import {useDispatch, useSelector} from "react-redux";
-import {useNavigate} from "react-router";
-import React, {useEffect} from "react";
+import React, {useEffect, useState} from "react";
 import ButtonList from "../components/ButtonList";
 import TextField from "../components/TextField";
 import PointForm from "../components/PointForm";
@@ -16,10 +15,18 @@ export default function() {
     const currentR = useSelector(state => state.points.currentR)
     const currentX = useSelector(state => state.points.currentX)
     const currentY = useSelector(state => state.points.currentY)
+    const [radiusMessage, setRadiusMessage] = useState("");
 
     useEffect(() => {
         fetchResults();
     }, []);
+
+    useEffect(() => {
+        if (currentR < 0) {
+            setRadiusMessage("Отрицательный радиус не имеет смысла!")
+        } else {setRadiusMessage("")}
+
+    }, [currentR])
 
     async function fetchResults() {
         try {
@@ -45,7 +52,7 @@ export default function() {
         });
         if (response.ok) {
             dispatch(setLogout());
-            persistor.purge();
+            await persistor.purge();
         }
     }
 
@@ -73,16 +80,19 @@ export default function() {
             <h1>Hello, {username}</h1>
             <button onClick={logout}>Вернуться</button>
 
-            <GraphCanvas currentR={currentR} onCanvasClick={handleCanvasSubmit}/>
+            <div className="canvas-form-container">
+                <GraphCanvas currentR={currentR} onCanvasClick={handleCanvasSubmit}/>
 
-            <PointForm>
-                <ButtonList label="Выберите X:" lowerBound={-5} upperBound={3} value={currentX}
-                            onClick={(val) => dispatch(setX(val))}/>
-                <TextField label={"Введите Y:"} lowerBound={-3} upperBound={5} value={currentY}
-                            changeState={(val) => dispatch(setY(val))}/>
-                <ButtonList label={"Выберите R:"} lowerBound={-5} upperBound={3} value={currentR}
-                            onClick={(val) => dispatch(setR(val))}/>
-            </PointForm>
+                <PointForm className="point-form">
+                    <ButtonList label="Выберите X:" lowerBound={-5} upperBound={3} value={currentX}
+                                onClick={(val) => dispatch(setX(val))}/>
+                    <TextField label={"Введите Y:"} lowerBound={-3} upperBound={5} value={currentY}
+                               changeState={(val) => dispatch(setY(val))}/>
+                    <ButtonList label={"Выберите R:"} lowerBound={-5} upperBound={3} value={currentR}
+                                onClick={(val) => dispatch(setR(val))}/>
+                    <div className="input-error-msg">{radiusMessage}</div>
+                </PointForm>
+            </div>
 
             <ResultTable className="result-table"/>
         </div>

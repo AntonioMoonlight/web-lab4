@@ -5,12 +5,11 @@ import ActionButton from "../components/ActionButton";
 import {setLogin} from "../store/authSlice";
 import {useDispatch} from "react-redux";
 import "../style.css";
-import {setResults} from "../store/pointsSlice";
 
 export default function LoginPage() {
     const dispatch = useDispatch();
     const [errorMsg, setError] = useState("");
-    const [formData, setFormData] = useState({ username: '', password: '' });
+    const [formData, setFormData] = useState({ user: '', pass: '' });
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -19,8 +18,8 @@ export default function LoginPage() {
 
     async function sendRequest(type, formData) {
         setError(null);
-        const user = formData.username;
-        const pass = formData.password;
+        const user = formData.user;
+        const pass = formData.pass;
 
         try {
             const response = await fetch(`api/auth/${type}`, {
@@ -43,11 +42,6 @@ export default function LoginPage() {
         e.preventDefault();
         const response = await sendRequest("login", formData);
 
-        if (!response) {
-            setError("Ошибка соединения с сервером");
-            return;
-        }
-
         if (response.status === 401) {
             setError("Неверное имя пользователя или пароль")
         } else {
@@ -58,11 +52,6 @@ export default function LoginPage() {
     const handleRegister = async (e) => {
         e.preventDefault();
         const response = await sendRequest("register", formData);
-
-        if (!response) {
-            setError("Ошибка соединения с сервером");
-            return;
-        }
 
         if (response.status === 409) {
             setError("Пользователь с таким именем уже существует.");
