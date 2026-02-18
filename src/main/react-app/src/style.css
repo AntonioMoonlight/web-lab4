@@ -1,0 +1,252 @@
+/* GLOBAL VARIABLES */
+:root {
+    --primary: #000000;
+    --shadow: #939090;
+    --accent: #FF5722;        /* Safety Orange for emphasis */
+    --highlight: #FFF176;     /* Highlighter Yellow */
+    --bg-color: #f0f0f0;      /* Light Grey */
+    --card-bg: #ffffff;
+    --border-width: 2px;
+    --border-color: #d1d1d1;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image:
+            linear-gradient(var(--border-color) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Courier New', Courier, 'Lucida Sans Typewriter', monospace;
+    color: var(--primary);
+}
+
+.page-container, .main-page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* AUTH & CONTAINERS */
+.header {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    background: var(--bg-color);
+    color: var(--primary);
+    padding: 10px 20px;
+    box-shadow: 14px 14px 0px var(--shadow);
+    border: var(--border-width) solid var(--primary)
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    padding: 10px 20px;
+}
+
+.auth-box {
+    background: var(--card-bg);
+    padding: 2rem;
+    border: var(--border-width) solid var(--primary);
+    box-shadow: 8px 8px 0px var(--shadow);
+    width: 100%;
+    max-width: 500px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-button-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+
+/* INPUTS */
+input {
+    background: #fff;
+    border: var(--border-width) solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 0; /* Sharp */
+    outline: none;
+    font-family: inherit;
+    font-weight: normal;
+    font-size: large;
+    box-shadow: 4px 4px 0px var(--shadow);
+}
+
+input:focus[type="text"] {
+    background: var(--highlight);
+}
+
+/* BUTTONS */
+button:active {
+    background-color: var(--accent);
+    box-shadow: 4px 4px 0px var(--shadow);
+}
+
+button:focus {
+    background-color: var(--accent);
+}
+
+button {
+    font-family: inherit;
+    border: var(--border-width) solid var(--primary);
+    padding: 12px 24px;
+    background: white;
+    color: var(--primary);
+    box-shadow: 4px 4px 0px var(--shadow);
+    position: relative;
+}
+
+/* Click effect: Button presses down physically */
+.auth-button-row button:active,
+.main-page-container form button[type="submit"]:active,
+.default-button:active {
+    box-shadow: none;
+    top: 4px;
+    left: 4px;
+}
+
+.login-error-msg, .textField-error-msg {
+    color: red;
+    font-size: 16pt;
+    font-weight: normal;
+    margin-top: 1rem;
+}
+
+.textField-error-msg {
+    font-size: large;
+    margin: 1rem;
+}
+
+/* SELECTION BUTTONS (X/R) */
+.button-row {
+    text-align: center;
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.default-button {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: var(--border-width) solid var(--primary);
+    color: var(--primary);
+    box-shadow: 3px 3px 0px var(--shadow);
+}
+
+.active-button {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--accent); /* Orange active state */
+    color: white;
+    border: var(--border-width) solid var(--primary);
+    box-shadow: 1px 1px 0px var(--shadow); /* Appears pressed */
+    transform: translate(2px, 2px);
+}
+
+.default-button:hover {
+    background: var(--bg-color);
+}
+
+.text-field {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+        width: 100%;
+        font-weight: normal;
+}
+
+.text-field label {
+    font-weight: normal;
+
+}
+
+/* TABLE */
+.table-container {
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    border: var(--border-width) solid var(--primary);
+    box-shadow: 8px 8px 0px var(--shadow);
+    margin-top: 3rem;
+    border-radius: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* Essential for grid look */
+}
+
+/* Grid lines for the table */
+th, td {
+    border: 1px solid var(--primary);
+    padding: 12px;
+    text-align: center;
+}
+
+thead th {
+    background: var(--primary);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: var(--border-width) solid var(--primary);
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f2f2f2; /* Simple grey striping */
+}
+
+tbody tr:hover {
+    background-color: var(--highlight); /* Highlight row on hover */
+    transition: none; /* Instant change, no fade */
+}
+
+/* Result Badges - Simple text stamps */
+.hit-yes, .hit-no {
+    padding: 2px 8px;
+    border: 1px solid var(--primary);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+.hit-yes {
+    background: #4caf50; /* Retro Green */
+    color: white;
+}
+
+.hit-no {
+    background: #f44336; /* Retro Red */
+    color: white;
+}
+
+/* Layout spacing adjustment */
+.main-page-container label {
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}

@@ -1,5 +1,5 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.example</groupId>
   <artifactId>itmo-web3</artifactId>
@@ -71,21 +71,6 @@
                   <workingDirectory>src/main/react-app</workingDirectory>
               </configuration>
               <executions>
-                  <execution>
-                      <id>Install Node and NPM</id>
-                      <goals>
-                          <goal>install-node-and-npm</goal>
-                      </goals>
-                      <configuration>
-                          <nodeVersion>v20.10.0</nodeVersion>
-                      </configuration>
-                  </execution>
-                  <execution>
-                      <id>npm install</id>
-                      <goals>
-                          <goal>npm</goal>
-                      </goals>
-                  </execution>
                   <execution>
                       <id>npm run build</id>
                       <goals>

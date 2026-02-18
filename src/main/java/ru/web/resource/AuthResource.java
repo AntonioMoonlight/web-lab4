@@ -13,6 +13,8 @@ import jakarta.ws.rs.core.Response;
 import ru.web.UserCredentials;
 import ru.web.service.AuthService;
 
+import java.util.Collections;
+
 @Path("/auth")
 public class AuthResource {
 
@@ -22,8 +24,11 @@ public class AuthResource {
     @POST
     @Path("/login")
     public Response login(UserCredentials userCredentials) {
-        if (authService.login(userCredentials.getUsername(), userCredentials.getPassword())) {
-            request.getSession(true).setAttribute("user", userCredentials.getUsername());
+        String normalizedUsername = userCredentials.getUsername().toLowerCase().trim();
+        String password = userCredentials.getPassword();
+
+        if (authService.login(normalizedUsername, password)) {
+            request.getSession(true).setAttribute("user", normalizedUsername);
             return Response.ok().build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
@@ -32,8 +37,11 @@ public class AuthResource {
     @POST
     @Path("/register")
     public Response register(UserCredentials userCredentials) {
-        if (authService.register(userCredentials.getUsername(), userCredentials.getPassword())) {
-            request.getSession(true).setAttribute("user", userCredentials.getUsername());
+        String normalizedUsername = userCredentials.getUsername().toLowerCase().trim();
+        String password = userCredentials.getPassword();
+
+        if (authService.register(normalizedUsername, password)) {
+            request.getSession(true).setAttribute("user", normalizedUsername);
             return Response.ok().build();
         }
         return Response.status(Response.Status.CONFLICT).build();
@@ -52,10 +60,11 @@ public class AuthResource {
     @GET
     @Path("/check")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response check() {
-        Object user = request.getSession().getAttribute("user");
-        if (user != null) {
-            return Response.ok("{\"username\":\"" + user + "\"}").build();
+    public Response check(@Context HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session != null && session.getAttribute("user") != null) {
+            String username = (String) session.getAttribute("user");
+            return Response.ok(Collections.singletonMap("username", username)).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
     }

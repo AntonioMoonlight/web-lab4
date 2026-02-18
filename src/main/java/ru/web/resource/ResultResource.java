@@ -22,7 +22,6 @@ public class ResultResource {
     @Context HttpServletRequest request;
 
     @GET
-    @Produces(MediaType.APPLICATION_JSON)
     public Response getResults(@Context HttpServletRequest request) {
         HttpSession session = request.getSession(false);
 

@@ -1,71 +1,94 @@
-import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { setLogin } from '../store/authSlice';
+import React, {useEffect, useState} from 'react';
+import PromptField from "../components/PromptField";
+import Header from "../components/Header";
+import ActionButton from "../components/ActionButton";
+import {setLogin} from "../store/authSlice";
+import {useDispatch} from "react-redux";
+import "../style.css";
+import {setResults} from "../store/pointsSlice";
 
 export default function LoginPage() {
-    const [user, setUser] = useState('');
-    const [pass, setPass] = useState('');
-    const [msg, setMsg] = useState('');
     const dispatch = useDispatch();
-    const navigate = useNavigate();
+    const [errorMsg, setError] = useState("");
+    const [formData, setFormData] = useState({ username: '', password: '' });
 
-    const handleAuth = async (e, type) => {
-        if (e) e.preventDefault();
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value.toLowerCase() }));
+    };
 
-        if (!user || !pass) {
-            setMsg("Заполните поля");
+    async function sendRequest(type, formData) {
+        setError(null);
+        const user = formData.username;
+        const pass = formData.password;
+
+        try {
+            const response = await fetch(`api/auth/${type}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({username: user, password: pass}),
+                credentials: "include"
+            });
+            if (response.ok) {
+                dispatch(setLogin(user));
+            }
+            return response;
+        } catch (e) {
+            console.log("error " + e);
+            return null;
+        }
+    }
+
+    const handleLogin = async (e) => {
+        e.preventDefault();
+        const response = await sendRequest("login", formData);
+
+        if (!response) {
+            setError("Ошибка соединения с сервером");
             return;
         }
 
-        try {
-            const resp = await fetch(`api/auth/${type}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: user, password: pass }),
-                credentials: 'include'
-            });
-
-            if (resp.ok) {
-                dispatch(setLogin(user));
-                console.log("Успешный вход, переходим на /main");
-                navigate('/main');
-            } else {
-                if (resp.status === 401) setMsg("Неверный логин или пароль");
-                else if (resp.status === 409) setMsg("Пользователь уже существует");
-                else setMsg("Ошибка сервера: " + resp.status);
-            }
-        } catch (err) {
-            console.error("Ошибка при запросе:", err);
-            setMsg("Сервер недоступен");
+        if (response.status === 401) {
+            setError("Неверное имя пользователя или пароль")
+        } else {
+            setError("Ошибка сервера.")
         }
-    };
+    }
+
+    const handleRegister = async (e) => {
+        e.preventDefault();
+        const response = await sendRequest("register", formData);
+
+        if (!response) {
+            setError("Ошибка соединения с сервером");
+            return;
+        }
+
+        if (response.status === 409) {
+            setError("Пользователь с таким именем уже существует.");
+        } else {
+            setError("Ошибка сервера.");
+        }
+    }
 
     return (
-        <div className="auth-container">
-            <form onSubmit={(e) => handleAuth(e, 'login')}>
+        <div className="page-container">
+            <Header/>
+            <div className="auth-box">
                 <h3>Авторизация</h3>
-                <input
-                    type="text"
-                    value={user}
-                    onChange={e => setUser(e.target.value)}
-                    placeholder="Логин"
-                />
-                <input
-                    type="password"
-                    value={pass}
-                    onChange={e => setPass(e.target.value)}
-                    placeholder="Пароль"
-                />
-
-                <button type="submit">Войти</button>
-
-                <button type="button" onClick={(e) => handleAuth(e, 'register')}>
-                    Регистрация
-                </button>
-            </form>
-
-            {msg && <p style={{color: 'red'}}>{msg}</p>}
+                <form className="auth-form">
+                    {/*TODO handle empty username and/or password*/}
+                    <PromptField className="prompt" label="Username" name="username" type="text"
+                                 value={formData.username} onChange={handleChange}/>
+                    <PromptField className="prompt" label="Password" name="password" type="password"
+                                 value={formData.password} onChange={handleChange}/>
+                    <div className="auth-button-row">
+                        <ActionButton label="Sign in" handleClick={handleLogin}/>
+                        <ActionButton label="Sign up" handleClick={handleRegister}/>
+                    </div>
+                    <span className="login-error-msg">{errorMsg}</span>
+                </form>
+            </div>
         </div>
     );
 }

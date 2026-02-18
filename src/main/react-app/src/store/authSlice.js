@@ -1,10 +1,12 @@
 import {createSlice} from "@reduxjs/toolkit";
+import {persistor} from "./store";
 
 const authSlice = createSlice({
     name: 'auth',
     initialState: {
         isLoggedIn: false,
         username: null,
+        password: null
     },
     reducers: {
         setLogin: (state, action) => {
@@ -14,7 +16,6 @@ const authSlice = createSlice({
 
         setLogout: state => {
             state.isLoggedIn = false;
-            state.username = null;
         }
     }
 });

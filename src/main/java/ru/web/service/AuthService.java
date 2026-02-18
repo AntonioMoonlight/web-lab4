@@ -16,22 +16,21 @@ public class AuthService {
     @PersistenceContext
     private EntityManager em;
 
-    public boolean register(String login, String password) {
-
-        if (findUser(login) != null) { return false; }
+    public boolean register(String username, String password) {
+        if (findUser(username) != null) { return false; }
 
         User user = new User();
-        user.setUsername(login.toLowerCase().trim());
-        user.setPasswordHash(hashPassword(password, login.toLowerCase().trim()));
+        user.setUsername(username);
+        user.setPasswordHash(hashPassword(password, username));
         em.persist(user);
         return true;
     }
 
-    public boolean login(String username, String passwordInput) {
+    public boolean login(String username, String password) {
 
         User user = findUser(username);
         if (user == null) { return false; }
-        String hashedInput = hashPassword(passwordInput, username.toLowerCase());
+        String hashedInput = hashPassword(password, username);
 
         return hashedInput.equals(user.getPasswordHash());
     }
@@ -43,7 +42,7 @@ public class AuthService {
             byte[] hash = digest.digest(saltedPassword.getBytes(StandardCharsets.UTF_8));
             return Base64.getEncoder().encodeToString(hash);
         } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("алгоритм не найден", e);
+            throw new RuntimeException(e);
         }
     }
 
