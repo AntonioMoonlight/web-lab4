@@ -9,7 +9,7 @@ import "../style.css";
 export default function LoginPage() {
     const dispatch = useDispatch();
     const [errorMsg, setError] = useState("");
-    const [formData, setFormData] = useState({ user: '', pass: '' });
+    const [formData, setFormData] = useState({ username: '', password: '' });
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -18,18 +18,18 @@ export default function LoginPage() {
 
     async function sendRequest(type, formData) {
         setError(null);
-        const user = formData.user;
-        const pass = formData.pass;
+        const username = formData.username;
+        const password = formData.password;
 
         try {
             const response = await fetch(`api/auth/${type}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({username: user, password: pass}),
+                body: JSON.stringify({username: username, password: password}),
                 credentials: "include"
             });
             if (response.ok) {
-                dispatch(setLogin(user));
+                dispatch(setLogin(username));
             }
             return response;
         } catch (e) {
@@ -68,9 +68,9 @@ export default function LoginPage() {
                 <form className="auth-form">
                     {/*TODO handle empty username and/or password*/}
                     <PromptField className="prompt" label="Username" name="username" type="text"
-                                 value={formData.username} onChange={handleChange}/>
+                                 value={formData.user} onChange={handleChange}/>
                     <PromptField className="prompt" label="Password" name="password" type="password"
-                                 value={formData.password} onChange={handleChange}/>
+                                 value={formData.pass} onChange={handleChange}/>
                     <div className="auth-button-row">
                         <ActionButton label="Sign in" handleClick={handleLogin}/>
                         <ActionButton label="Sign up" handleClick={handleRegister}/>

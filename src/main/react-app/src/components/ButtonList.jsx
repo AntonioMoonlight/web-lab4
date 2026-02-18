@@ -14,9 +14,7 @@ export default function({label, lowerBound, upperBound, onClick, value}) {
                            key={num.toString()}
                            type="button"
                            value={num.toString()}
-                           onClick={() => {
-                               onClick(num);
-                           }}
+                           onClick={() => { onClick(num); }}
                     />
                 ))}
             </div>

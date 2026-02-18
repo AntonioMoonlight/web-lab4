@@ -6,7 +6,7 @@ function GraphCanvas({ currentR, onCanvasClick }) {
     const results = useSelector(state => state.points.results);
 
     const SIZE = 500;
-    const SCALE = 75;
+    const SCALE = 45;
 
     useEffect(() => {
         drawGraph();
@@ -26,7 +26,7 @@ function GraphCanvas({ currentR, onCanvasClick }) {
         ctx.clearRect(0, 0, SIZE, SIZE);
 
         if (currentR > 0) {
-            ctx.fillStyle = "rgba(99, 102, 241, 0.5)";
+            ctx.fillStyle = `rgba(255, 241, 118)`;
             const rPx = currentR * (SCALE);
 
             ctx.beginPath();
@@ -52,9 +52,9 @@ function GraphCanvas({ currentR, onCanvasClick }) {
         ctx.stroke();
 
         const ticks = [];
-        for (let i = -30; i <= 30; i += 5) {
+        for (let i = -5; i <= 5; i += 1) {
             if (i === 0) continue;
-            ticks.push(i / 10);
+            ticks.push(i);
         }
 
         ctx.strokeStyle = "black";
@@ -82,8 +82,8 @@ function GraphCanvas({ currentR, onCanvasClick }) {
         });
 
         results.forEach(res => {
-            const xPx = center + (res.x * (SCALE / currentR));
-            const yPx = center - (res.y * (SCALE / currentR));
+            const xPx = center + (res.x * (SCALE));
+            const yPx = center - (res.y * (SCALE));
 
             ctx.beginPath();
             ctx.arc(xPx, yPx, 5, 0, Math.PI * 2);
@@ -96,7 +96,7 @@ function GraphCanvas({ currentR, onCanvasClick }) {
 
     const handleClick = (e) => {
         if (!currentR || currentR <= 0) {
-            alert("Для начала выберите радиус!");
+            alert("Для начала выберите положительный радиус!");
             return;
         }
 
@@ -106,8 +106,8 @@ function GraphCanvas({ currentR, onCanvasClick }) {
 
         const center = SIZE / 2;
 
-        const x = ((xPx - center) / SCALE) * currentR;
-        const y = ((center - yPx) / SCALE) * currentR;
+        const x = ((xPx - center) / SCALE);
+        const y = ((center - yPx) / SCALE);
 
         onCanvasClick(x.toFixed(2), y.toFixed(2));
     };

@@ -72,6 +72,26 @@
               </configuration>
               <executions>
                   <execution>
+                      <id>install node and npm</id>
+                      <goals>
+                          <goal>install-node-and-npm</goal>
+                      </goals>
+                      <configuration>
+                          <nodeVersion>v18.17.0</nodeVersion>
+                      </configuration>
+                  </execution>
+
+                  <execution>
+                      <id>npm install</id>
+                      <goals>
+                          <goal>npm</goal>
+                      </goals>
+                      <configuration>
+                          <arguments>install</arguments>
+                      </configuration>
+                  </execution>
+
+                  <execution>
                       <id>npm run build</id>
                       <goals>
                           <goal>npm</goal>

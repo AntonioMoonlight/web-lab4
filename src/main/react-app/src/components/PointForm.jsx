@@ -2,7 +2,7 @@ import {useDispatch, useSelector} from "react-redux";
 import {addResult, setResults} from "../store/pointsSlice";
 import {store} from "../store/store";
 
-export default function({children}) {
+export default function({children, disableFlag}) {
 
     const dispatch = useDispatch();
     const currentX = useSelector(state => state.points.currentX);
@@ -38,7 +38,7 @@ export default function({children}) {
     return (
         <form onSubmit={handleSubmit} className="auth-box">
             {children}
-            <button type={"submit"}>Проверить</button>
+            <button type="submit" disabled={disableFlag}>Проверить</button>
         </form>
     )
 }

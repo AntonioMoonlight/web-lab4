@@ -21,7 +21,9 @@ export default function() {
                     </tr>
                 </thead>
                 <tbody>
-                    {results.map(res =>
+                {results.length === 0 ?
+                    <div className="no-data">Данных пока нет.</div> :
+                    results.map(res =>
                         <tr key={res.id}>
                             <td>{res.x}</td>
                             <td>{res.y}</td>

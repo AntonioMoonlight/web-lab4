@@ -243,6 +243,7 @@ tbody tr:hover {
     font-size: 0.9rem;
 }
 
+
 .point-form {
     margin-top: 10px
 }
@@ -263,4 +264,12 @@ canvas {
     background: white;
     border: 2px solid black;
     box-shadow: 8px 8px 0px var(--shadow);
+}
+
+button:disabled {
+    pointer-events: none;
+
+    box-shadow: none !important;
+    transform: none !important;
+    background-color: #ccc !important;
 }

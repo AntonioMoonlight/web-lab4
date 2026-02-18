@@ -23,7 +23,7 @@ export default function() {
 
     useEffect(() => {
         if (currentR < 0) {
-            setRadiusMessage("Отрицательный радиус не имеет смысла!")
+            setRadiusMessage("Введите положительный радиус!")
         } else {setRadiusMessage("")}
 
     }, [currentR])
@@ -58,6 +58,7 @@ export default function() {
 
     async function handleCanvasSubmit(x, y) {
         const requestData = {x: x, y: y, r: currentR}
+        console.log(`data from canvas: ${x}, ${y}`);
 
         try {
             const response = await fetch("api/results", {
@@ -68,6 +69,7 @@ export default function() {
             });
             if (response.ok) {
                 const result = await response.json();
+                console.log("added point:", result)
                 dispatch(addResult(result));
             }
         } catch (err) {
@@ -83,13 +85,13 @@ export default function() {
             <div className="canvas-form-container">
                 <GraphCanvas currentR={currentR} onCanvasClick={handleCanvasSubmit}/>
 
-                <PointForm className="point-form">
+                <PointForm className="point-form" disableFlag={currentR <= 0}>
                     <ButtonList label="Выберите X:" lowerBound={-5} upperBound={3} value={currentX}
                                 onClick={(val) => dispatch(setX(val))}/>
                     <TextField label={"Введите Y:"} lowerBound={-3} upperBound={5} value={currentY}
                                changeState={(val) => dispatch(setY(val))}/>
                     <ButtonList label={"Выберите R:"} lowerBound={-5} upperBound={3} value={currentR}
-                                onClick={(val) => dispatch(setR(val))}/>
+                                onClick={(val) => dispatch(setR(val))} />
                     <div className="input-error-msg">{radiusMessage}</div>
                 </PointForm>
             </div>
