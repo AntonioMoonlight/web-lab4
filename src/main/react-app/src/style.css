@@ -1,10 +1,10 @@
-/* GLOBAL VARIABLES */
+/*GLOBAL*/
 :root {
     --primary: #000000;
     --shadow: #939090;
-    --accent: #FF5722;        /* Safety Orange for emphasis */
-    --highlight: #FFF176;     /* Highlighter Yellow */
-    --bg-color: #f0f0f0;      /* Light Grey */
+    --accent: #FF5722;
+    --highlight: #FFF176;
+    --bg-color: #f0f0f0;
     --card-bg: #ffffff;
     --border-width: 2px;
     --border-color: #d1d1d1;
@@ -32,7 +32,7 @@ body {
     text-align: center;
 }
 
-/* AUTH & CONTAINERS */
+/* AUTH, CONTAINERS */
 .header {
     font-size: 1.2rem;
     margin-bottom: 2rem;
@@ -40,7 +40,7 @@ body {
     background: var(--bg-color);
     color: var(--primary);
     padding: 10px 20px;
-    box-shadow: 14px 14px 0px var(--shadow);
+    box-shadow: 14px 14px 0 var(--shadow);
     border: var(--border-width) solid var(--primary)
 }
 
@@ -113,7 +113,7 @@ button {
     position: relative;
 }
 
-/* Click effect: Button presses down physically */
+/* CLICK EFFECT */
 .auth-button-row button:active,
 .main-page-container form button[type="submit"]:active,
 .default-button:active {
@@ -134,7 +134,7 @@ button {
     margin: 1rem;
 }
 
-/* SELECTION BUTTONS (X/R) */
+/* SELECTION BUTTONS */
 .button-row {
     text-align: center;
     display: flex;
@@ -158,10 +158,10 @@ button {
     padding: 0;
     width: 40px;
     height: 40px;
-    background: var(--accent); /* Orange active state */
+    background: var(--accent);
     color: white;
     border: var(--border-width) solid var(--primary);
-    box-shadow: 1px 1px 0px var(--shadow); /* Appears pressed */
+    box-shadow: 1px 1px 0px var(--shadow);
     transform: translate(2px, 2px);
 }
 
@@ -227,12 +227,10 @@ tbody tr:hover {
 }
 
 .hit-yes {
-    /*background: #4caf50;*/
     color: #4caf50;
 }
 
 .hit-no {
-    /*background: #f44336;*/
     color: #f44336;
 }
 
@@ -272,4 +270,65 @@ button:disabled {
     box-shadow: none !important;
     transform: none !important;
     background-color: #ccc !important;
+}
+
+
+@media screen and (max-width: 882px) {
+    .page-container, .main-page-container {
+        padding: 1rem; /* Reduce padding to save horizontal space */
+    }
+
+    .auth-box {
+        max-width: 90%; /* Let the box breathe on small screens */
+        padding: 1.5rem;
+    }
+
+    .canvas-form-container {
+        flex-direction: column; /* Stack Canvas on top of Form */
+        width: 100%;
+    }
+
+    .canvas-container {
+        margin: 10px 0;
+        width: 100%;
+    }
+
+    canvas {
+        max-width: 100%; /* Ensure canvas doesn't bleed off screen */
+        height: auto;
+    }
+
+    .point-form {
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    /* Table needs to scroll horizontally on small phones */
+    .table-container {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .auth-button-row {
+        flex-direction: column; /* Stack Login/Register buttons */
+        gap: 10px;
+    }
+}
+
+@media screen and (min-width: 883px) and (max-width: 1171px) {
+    .canvas-form-container {
+        flex-direction: row;
+        justify-content: space-evenly;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .auth-box {
+        max-width: 450px;
+    }
+
+    .table-container {
+        width: 100%;
+    }
 }

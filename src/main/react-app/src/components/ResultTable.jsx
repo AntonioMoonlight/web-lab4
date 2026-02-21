@@ -21,9 +21,12 @@ export default function() {
                     </tr>
                 </thead>
                 <tbody>
-                {results.length === 0 ?
-                    <div className="no-data">Данных пока нет.</div> :
-                    results.map(res =>
+                {results.length === 0 ? (
+                    <tr className="no-data">
+                        <td colSpan={5}>История пуста.</td>
+                    </tr>
+                ) : (
+                    results.map((res) => (
                         <tr key={res.id}>
                             <td>{res.x}</td>
                             <td>{res.y}</td>
@@ -33,7 +36,8 @@ export default function() {
                             </td>
                             <td>{res.queryTime}</td>
                         </tr>
-                    )}
+                    ))
+                )}
                 </tbody>
             </table>
         </div>

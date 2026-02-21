@@ -2,10 +2,9 @@ import {useState} from "react";
 import {useDispatch} from "react-redux";
 import "../style.css"
 
-export default function({label, lowerBound, upperBound, value, changeState}) {
+export default function({label, lowerBound, upperBound, changeState}) {
 
     const [errorMsg, setErrorMsg] = useState("")
-    const dispatch = useDispatch();
 
     const handleChange = (e) => {
         const newValue = e.target.value;

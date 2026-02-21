@@ -16,10 +16,15 @@ export default function LoginPage() {
         setFormData(prev => ({ ...prev, [name]: value.toLowerCase() }));
     };
 
-    async function sendRequest(type, formData) {
+    async function handleAuth(type, formData) {
         setError(null);
         const username = formData.username;
         const password = formData.password;
+
+        if (!username || !password) {
+            setError("Логин и пароль не могут быть пустыми.")
+            return;
+        }
 
         try {
             const response = await fetch(`api/auth/${type}`, {
@@ -40,7 +45,7 @@ export default function LoginPage() {
 
     const handleLogin = async (e) => {
         e.preventDefault();
-        const response = await sendRequest("login", formData);
+        const response = await handleAuth("login", formData);
 
         if (response.status === 401) {
             setError("Неверное имя пользователя или пароль")
@@ -51,7 +56,7 @@ export default function LoginPage() {
 
     const handleRegister = async (e) => {
         e.preventDefault();
-        const response = await sendRequest("register", formData);
+        const response = await handleAuth("register", formData);
 
         if (response.status === 409) {
             setError("Пользователь с таким именем уже существует.");
@@ -66,7 +71,6 @@ export default function LoginPage() {
             <div className="auth-box">
                 <h3>Авторизация</h3>
                 <form className="auth-form">
-                    {/*TODO handle empty username and/or password*/}
                     <PromptField className="prompt" label="Username" name="username" type="text"
                                  value={formData.user} onChange={handleChange}/>
                     <PromptField className="prompt" label="Password" name="password" type="password"

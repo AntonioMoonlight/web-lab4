@@ -1,5 +1,7 @@
 package ru.web.entity;
 
+import jakarta.json.bind.annotation.JsonbAnnotation;
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.*;
 
 @Entity
@@ -13,6 +15,7 @@ public class User {
     @Column(unique = true, nullable = false)
     private String username;
 
+    @JsonbTransient
     private String passwordHash;
 
     public User() {}

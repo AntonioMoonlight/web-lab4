@@ -63,7 +63,7 @@ public class PointService {
             return true;
         }
         // 3rd Q
-        // x^2+y^2=(r/2)^2
+        // x^2+y^2 = (r/2)^2
         if (x <= 0 && y <= 0 && x*x + y*y <= (r/2)*(r/2)) {
             return true;
         }

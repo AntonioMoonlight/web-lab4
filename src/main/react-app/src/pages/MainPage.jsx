@@ -85,13 +85,16 @@ export default function() {
             <div className="canvas-form-container">
                 <GraphCanvas currentR={currentR} onCanvasClick={handleCanvasSubmit}/>
 
-                <PointForm className="point-form" disableFlag={currentR <= 0}>
+                <PointForm className="point-form" disableFlag={currentR <= 0 || (currentY < -3) || (currentY > 5)}>
+
                     <ButtonList label="Выберите X:" lowerBound={-5} upperBound={3} value={currentX}
                                 onClick={(val) => dispatch(setX(val))}/>
+
                     <TextField label={"Введите Y:"} lowerBound={-3} upperBound={5} value={currentY}
                                changeState={(val) => dispatch(setY(val))}/>
+
                     <ButtonList label={"Выберите R:"} lowerBound={-5} upperBound={3} value={currentR}
-                                onClick={(val) => dispatch(setR(val))} />
+                                onClick={(val) => dispatch(setR(val))}/>
                     <div className="input-error-msg">{radiusMessage}</div>
                 </PointForm>
             </div>
